@@ -1,0 +1,4 @@
+# build output (TAKXP.EXE in the repo root is the release build)
+src/*.o
+src/libbearssl98.a
+src/TAKXP.EXE

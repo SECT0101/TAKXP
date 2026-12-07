@@ -1,0 +1,571 @@
+#include <windows.h>
+#include "resource.h"
+
+IDI_APP ICON "art/TAKXP.ICO"
+1 24 "takxp.manifest"     /* XP visual styles (Common Controls 6) */
+IDB_LOGO  BITMAP "art/LOGO.BMP"
+IDB_LOGON BITMAP "art/LOGON.BMP"
+
+IDM_MAIN MENU
+BEGIN
+  POPUP "&File"
+  BEGIN
+    MENUITEM "&Settings...",                    IDM_SETTINGS
+    MENUITEM "Ale&rts and sounds...",           IDM_ALERTSET
+    MENUITEM "Server &certificates...",         IDM_TLS
+    MENUITEM "&Get certificate from server...", IDM_ENROLL
+    MENUITEM "&Radio (TNC)...",                 IDM_RADIO
+    MENUITEM "Mesh&tastic radio (USB)...",      IDM_MESHT
+    MENUITEM "&Map source...",                  IDM_MAPSET
+    MENUITEM "&Download map area...",           IDM_BULK
+    MENUITEM SEPARATOR
+    MENUITEM "Server channe&ls...",             IDM_CHANNELS
+    MENUITEM "Server data &packages...",        IDM_PKGS
+    MENUITEM "Send data pac&kage...",           IDM_SENDPKG
+    MENUITEM "Data S&ync missions...",          IDM_MISSIONS
+    MENUITEM "P&hotos...",                      IDM_PHOTOS
+    MENUITEM "&Videos...",                      IDM_VIDEOS
+    MENUITEM "&Import overlay (KML/KMZ/package)...", IDM_IMPORT
+    MENUITEM "Import ico&nset...",              IDM_ICONIMPORT
+    MENUITEM "Clear &overlays",                 IDM_CLEAROV
+    MENUITEM "Map &image (BMP)...",             IDM_MAPIMG
+    MENUITEM SEPARATOR
+    MENUITEM "Clear c&hat",                     IDM_CLEARCHAT
+    MENUITEM "E&xit",                           IDM_EXIT
+  END
+  POPUP "&Route"
+  BEGIN
+    MENUITEM "Road &directions to the selected contact", IDM_ROUTE_SEL
+    MENUITEM "&New route (tap waypoints)...",    IDM_DRAW_ROUTE
+    MENUITEM "&Show directions...",              IDM_ROUTE_LIST
+    MENUITEM "S&top the route",                  IDM_ROUTE_STOP
+    MENUITEM "Download &maps along the route...", IDM_ROUTE_TILES
+    MENUITEM SEPARATOR
+    MENUITEM "Download &road data...",           IDM_ROADS_DL
+    MENUITEM "Routing se&ttings...",             IDM_ROUTE_SET
+  END
+  POPUP "&View"
+  BEGIN
+    MENUITEM "Zoom &in\t+",                     IDM_ZOOMIN
+    MENUITEM "Zoom &out\t-",                    IDM_ZOOMOUT
+    MENUITEM "Center on &me\tHome",             IDM_CENTERME
+    MENUITEM "Center on &selected",             IDM_CENTERSEL
+    MENUITEM "&Go to coordinate...\tG",         IDM_GOTO
+    MENUITEM "Sto&p navigation\tEsc",           IDM_NAV_STOP
+    MENUITEM SEPARATOR
+    MENUITEM "&Follow me",                      IDM_FOLLOW
+    MENUITEM "&Track-up",                       IDM_TRACKUP
+    MENUITEM "&Night mode",                     IDM_NIGHT
+    MENUITEM "Range &rings",                    IDM_RINGS
+    POPUP "Map la&bels\tL"
+    BEGIN
+      MENUITEM "&All names",                    IDM_LABELS_ALL
+      MENUITEM "&Auto (hide names that overlap)", IDM_LABELS_AUTO
+      MENUITEM "&Off (selected contact only)",  IDM_LABELS_OFF
+    END
+    MENUITEM "Trai&ls",                         IDM_TRAILS
+    MENUITEM "Range && &bearing tool",          IDM_MEASURE
+    MENUITEM "&Hydrography overlay",            IDM_HYDRO
+    MENUITEM SEPARATOR
+    MENUITEM "&Large buttons",                  IDM_BIGBTN
+    MENUITEM "Ta&blet mode",                    IDM_TABLET
+    MENUITEM "On-screen &keyboard",             IDM_KEYBOARD
+    MENUITEM "&Quick replies...",               IDM_QUICKSET
+    MENUITEM "Smooth &lines",                   IDM_SMOOTH
+    MENUITEM "&Watch video of selected\tW",     IDM_WATCH
+    MENUITEM "Show &contact list",              IDM_SHOWLIST
+    MENUITEM "Contact list colu&mns...",       IDM_LISTCOLS
+    MENUITEM "Show c&hat",                      IDM_SHOWCHAT
+    MENUITEM SEPARATOR
+    MENUITEM "&Acknowledge alerts",             IDM_ACK_ALERTS
+  END
+  POPUP "&Alert"
+  BEGIN
+    MENUITEM "Send &911 Alert...",              IDM_ALERT_911
+    MENUITEM "Send &In Contact...",             IDM_ALERT_TIC
+    MENUITEM "Send &Ring The Bell...",          IDM_ALERT_RING
+    MENUITEM SEPARATOR
+    MENUITEM "&Cancel my alert",                IDM_ALERT_CANCEL
+  END
+  POPUP "&Help"
+  BEGIN
+    MENUITEM "&About TAK XP...",             IDM_ABOUT
+  END
+END
+
+IDD_SETTINGS DIALOG 0, 0, 266, 330
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "TAK XP Settings"
+FONT 8, "MS Sans Serif"
+BEGIN
+  GROUPBOX        "Identity", -1, 6, 4, 254, 62
+  LTEXT           "Callsign:", -1, 12, 18, 40, 8
+  EDITTEXT        IDC_CALLSIGN, 52, 16, 86, 12, ES_AUTOHSCROLL | WS_TABSTOP
+  LTEXT           "Team:", -1, 146, 18, 24, 8
+  COMBOBOX        IDC_TEAM, 172, 16, 82, 140, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+  LTEXT           "Role:", -1, 12, 34, 40, 8
+  COMBOBOX        IDC_ROLE, 52, 32, 86, 120, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+  LTEXT           "SA every:", -1, 146, 34, 34, 8
+  EDITTEXT        IDC_INTERVAL, 182, 32, 26, 12, ES_NUMBER | WS_TABSTOP
+  LTEXT           "seconds", -1, 212, 34, 30, 8
+  LTEXT           "Units:", -1, 12, 50, 40, 8
+  COMBOBOX        IDC_UNITS, 52, 48, 86, 60, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+  LTEXT           "Device:", -1, 146, 50, 30, 8
+  EDITTEXT        IDC_DEVICE, 182, 48, 72, 12, ES_AUTOHSCROLL | WS_TABSTOP
+  GROUPBOX        "Network", -1, 6, 70, 254, 74
+  AUTOCHECKBOX    "Mesh SA and chat (multicast, no server needed)", IDC_MESH, 12, 82, 240, 10, WS_TABSTOP
+  AUTOCHECKBOX    "TAK Server", IDC_TCP, 12, 96, 150, 10, WS_TABSTOP
+  LTEXT           "Host:", -1, 24, 112, 20, 8
+  EDITTEXT        IDC_HOST, 46, 110, 124, 12, ES_AUTOHSCROLL | WS_TABSTOP
+  LTEXT           "Port:", -1, 178, 112, 18, 8
+  EDITTEXT        IDC_PORT, 198, 110, 40, 12, ES_NUMBER | WS_TABSTOP
+  AUTOCHECKBOX    "Use TLS (normally port 8089)", IDC_USETLS, 24, 127, 120, 10, WS_TABSTOP
+  PUSHBUTTON      "Certificates...", IDC_CERTS, 170, 125, 68, 14
+  GROUPBOX        "Position", -1, 6, 148, 254, 66
+  AUTORADIOBUTTON "Manual", IDC_POSMAN, 12, 162, 50, 10, WS_GROUP | WS_TABSTOP
+  AUTORADIOBUTTON "GPS (NMEA)", IDC_POSGPS, 12, 182, 56, 10
+  LTEXT           "Lat:", -1, 70, 163, 14, 8
+  EDITTEXT        IDC_LAT, 86, 161, 62, 12, ES_AUTOHSCROLL | WS_TABSTOP | WS_GROUP
+  LTEXT           "Lon:", -1, 154, 163, 16, 8
+  EDITTEXT        IDC_LON, 172, 161, 62, 12, ES_AUTOHSCROLL | WS_TABSTOP
+  LTEXT           "Port:", -1, 76, 183, 18, 8
+  COMBOBOX        IDC_COM, 96, 181, 46, 90, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+  LTEXT           "Baud:", -1, 150, 183, 20, 8
+  COMBOBOX        IDC_BAUD, 172, 181, 50, 90, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+  LTEXT           "The manual position is used until the GPS has a fix.", -1, 12, 199, 240, 8
+  GROUPBOX        "Options", -1, 6, 218, 254, 90
+  AUTOCHECKBOX    "Sounds", IDC_SOUNDS, 12, 230, 50, 10, WS_TABSTOP
+  AUTOCHECKBOX    "Save all CoT to LOGS folder", IDC_LOGCOT, 70, 230, 120, 10, WS_TABSTOP
+  LTEXT           "Remove stale contacts after", -1, 12, 244, 96, 8
+  EDITTEXT        IDC_REMOVEMIN, 110, 242, 24, 12, ES_NUMBER | WS_TABSTOP
+  LTEXT           "minutes", -1, 138, 244, 30, 8
+  AUTOCHECKBOX    "Set the PC clock from the GPS", IDC_GPSCLOCK, 12, 258, 120, 10, WS_TABSTOP
+  AUTOCHECKBOX    "Geofence alerts", IDC_GEOFENCE, 140, 258, 110, 10, WS_TABSTOP
+  AUTOCHECKBOX    "Gateway: relay between mesh, server and radio", IDC_GATEWAY, 12, 272, 180, 10, WS_TABSTOP
+  AUTOCHECKBOX    "All traffic", IDC_GATEWAYALL, 196, 272, 58, 10, WS_TABSTOP
+  AUTOCHECKBOX    "Dark theme", IDC_DARKTHEME, 12, 288, 80, 10, WS_TABSTOP
+  PUSHBUTTON      "Alerts and sounds...", IDC_ALERTSET, 140, 286, 90, 14, WS_TABSTOP
+  DEFPUSHBUTTON   "OK", IDOK, 150, 312, 50, 14
+  PUSHBUTTON      "Cancel", IDCANCEL, 206, 312, 50, 14
+END
+
+IDD_TLS DIALOG 0, 0, 266, 204
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Server Certificates (PEM files)"
+FONT 8, "MS Sans Serif"
+BEGIN
+  LTEXT           "Server CA certificate (truststore as PEM):", -1, 6, 6, 200, 8
+  EDITTEXT        IDC_CAFILE, 6, 17, 196, 12, ES_AUTOHSCROLL | WS_TABSTOP
+  PUSHBUTTON      "Browse...", IDC_CABROWSE, 208, 16, 52, 14
+  LTEXT           "Client certificate (PEM):", -1, 6, 36, 200, 8
+  EDITTEXT        IDC_CERTFILE, 6, 47, 196, 12, ES_AUTOHSCROLL | WS_TABSTOP
+  PUSHBUTTON      "Browse...", IDC_CERTBROWSE, 208, 46, 52, 14
+  LTEXT           "Client private key (PEM, no password):", -1, 6, 66, 200, 8
+  EDITTEXT        IDC_KEYFILE, 6, 77, 196, 12, ES_AUTOHSCROLL | WS_TABSTOP
+  PUSHBUTTON      "Browse...", IDC_KEYBROWSE, 208, 76, 52, 14
+  AUTOCHECKBOX    "Check the server name matches its certificate", IDC_VERIFYNAME, 6, 98, 250, 10, WS_TABSTOP
+  AUTOCHECKBOX    "Accept any server certificate (insecure, testing only)", IDC_INSECURE, 6, 112, 250, 10, WS_TABSTOP
+  LTEXT           "Data packages (server API) port:", -1, 6, 130, 112, 8
+  EDITTEXT        IDC_APIPORT, 120, 128, 36, 12, ES_NUMBER | WS_TABSTOP
+  AUTOCHECKBOX    "HTTPS (normally 8443)", IDC_APIHTTPS, 164, 129, 96, 10, WS_TABSTOP
+  LTEXT           "Convert your TAK .p12 files to PEM on a modern PC - see README.TXT. The name check is skipped automatically when the host is an IP address.", -1, 6, 148, 254, 24
+  DEFPUSHBUTTON   "OK", IDOK, 150, 184, 50, 14
+  PUSHBUTTON      "Cancel", IDCANCEL, 206, 184, 50, 14
+END
+
+IDD_MAPSET DIALOG 0, 0, 266, 166
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Map Source"
+FONT 8, "MS Sans Serif"
+BEGIN
+  LTEXT           "Map:", -1, 6, 8, 24, 8
+  COMBOBOX        IDC_LAYER, 34, 6, 120, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+  AUTOCHECKBOX    "+ Hydrography", IDC_HYDRO, 160, 8, 96, 10, WS_TABSTOP
+  GROUPBOX        "Get tiles from", -1, 6, 24, 254, 92
+  AUTORADIOBUTTON "USGS directly over HTTPS (built-in TLS)", IDC_SRC_DIRECT, 12, 36, 240, 10, WS_GROUP | WS_TABSTOP
+  AUTORADIOBUTTON "Proxy URL (plain HTTP is fine):", IDC_SRC_PROXY, 12, 50, 240, 10
+  AUTORADIOBUTTON "Offline - use only tiles already in the TILES folder", IDC_SRC_OFFLINE, 12, 90, 240, 10
+  EDITTEXT        IDC_PROXYURL, 24, 62, 230, 12, ES_AUTOHSCROLL | WS_TABSTOP | WS_GROUP
+  LTEXT           "Use {layer} {z} {x} {y}, e.g. http://192.168.1.10:8080/tiles/{layer}/{z}/{y}/{x}", -1, 24, 76, 232, 8
+  LTEXT           "Every tile viewed is kept in the TILES folder, so areas you have seen work offline.", -1, 6, 120, 254, 8
+  DEFPUSHBUTTON   "OK", IDOK, 150, 148, 50, 14
+  PUSHBUTTON      "Cancel", IDCANCEL, 206, 148, 50, 14
+END
+
+IDD_BULK DIALOG 0, 0, 266, 136
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Download Map Area for Offline Use"
+FONT 8, "MS Sans Serif"
+BEGIN
+  LTEXT           "Area: what the map shows now.", IDC_BULKHEAD, 6, 6, 254, 8
+  LTEXT           "", IDC_BULKAREA, 6, 18, 254, 8
+  LTEXT           "Map:", -1, 6, 34, 20, 8
+  LTEXT           "", IDC_BULKLAYER, 30, 34, 120, 8
+  LTEXT           "Either side:", IDC_BULKWLBL, 160, 34, 40, 8
+  COMBOBOX        IDC_BULKWIDTH, 202, 32, 58, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+  LTEXT           "Zoom levels from", -1, 6, 50, 60, 8
+  COMBOBOX        IDC_BULKZ0, 68, 48, 40, 120, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+  LTEXT           "to", -1, 114, 50, 10, 8
+  COMBOBOX        IDC_BULKZ1, 128, 48, 40, 120, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+  LTEXT           "", IDC_BULKEST, 6, 68, 254, 8
+  LTEXT           "", IDC_BULKPROG, 6, 84, 254, 8
+  PUSHBUTTON      "Start", IDC_BULKSTART, 6, 112, 50, 14
+  PUSHBUTTON      "Stop", IDC_BULKSTOP, 62, 112, 50, 14
+  DEFPUSHBUTTON   "Close", IDCANCEL, 206, 112, 50, 14
+END
+
+IDD_MARK DIALOG 0, 0, 200, 94
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Marker"
+FONT 8, "MS Sans Serif"
+BEGIN
+  LTEXT           "Name:", -1, 6, 8, 30, 8
+  EDITTEXT        IDC_MARKNAME, 42, 6, 150, 12, ES_AUTOHSCROLL | WS_TABSTOP
+  LTEXT           "Remarks:", -1, 6, 26, 34, 8
+  EDITTEXT        IDC_MARKREM, 42, 24, 150, 12, ES_AUTOHSCROLL | WS_TABSTOP
+  LTEXT           "Icon:", -1, 6, 46, 30, 8
+  LTEXT           "", IDC_MARKICONTXT, 42, 46, 96, 8, SS_NOPREFIX
+  PUSHBUTTON      "Icon...", IDC_MARKICON, 142, 43, 50, 14
+  DEFPUSHBUTTON   "Send", IDOK, 86, 74, 50, 14
+  PUSHBUTTON      "Cancel", IDCANCEL, 142, 74, 50, 14
+END
+
+IDD_PKGS DIALOG 0, 0, 300, 190
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Server Data Packages"
+FONT 8, "MS Sans Serif"
+BEGIN
+  CONTROL         "", IDC_PKGLIST, "SysListView32", LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 6, 6, 288, 130
+  LTEXT           "", IDC_PKGSTATUS, 6, 142, 288, 18
+  PUSHBUTTON      "Refresh", IDC_PKGREFRESH, 6, 168, 54, 14
+  DEFPUSHBUTTON   "Download && import", IDC_PKGGET, 66, 168, 80, 14
+  PUSHBUTTON      "Close", IDCANCEL, 240, 168, 54, 14
+END
+
+IDD_ALERTS DIALOG 0, 0, 358, 214
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Alerts and Sounds"
+FONT 8, "MS Sans Serif"
+BEGIN
+  AUTOCHECKBOX    "", 650, 8, 10, 150, 10, WS_TABSTOP
+  EDITTEXT        651, 160, 8, 110, 12, ES_AUTOHSCROLL | WS_TABSTOP
+  PUSHBUTTON      "Browse...", 652, 274, 7, 42, 14
+  PUSHBUTTON      "Test", 653, 320, 7, 30, 14
+  AUTOCHECKBOX    "", 654, 8, 30, 150, 10, WS_TABSTOP
+  EDITTEXT        655, 160, 28, 110, 12, ES_AUTOHSCROLL | WS_TABSTOP
+  PUSHBUTTON      "Browse...", 656, 274, 27, 42, 14
+  PUSHBUTTON      "Test", 657, 320, 27, 30, 14
+  AUTOCHECKBOX    "", 658, 8, 50, 150, 10, WS_TABSTOP
+  EDITTEXT        659, 160, 48, 110, 12, ES_AUTOHSCROLL | WS_TABSTOP
+  PUSHBUTTON      "Browse...", 660, 274, 47, 42, 14
+  PUSHBUTTON      "Test", 661, 320, 47, 30, 14
+  AUTOCHECKBOX    "", 662, 8, 70, 150, 10, WS_TABSTOP
+  EDITTEXT        663, 160, 68, 110, 12, ES_AUTOHSCROLL | WS_TABSTOP
+  PUSHBUTTON      "Browse...", 664, 274, 67, 42, 14
+  PUSHBUTTON      "Test", 665, 320, 67, 30, 14
+  AUTOCHECKBOX    "", 666, 8, 90, 150, 10, WS_TABSTOP
+  EDITTEXT        667, 160, 88, 110, 12, ES_AUTOHSCROLL | WS_TABSTOP
+  PUSHBUTTON      "Browse...", 668, 274, 87, 42, 14
+  PUSHBUTTON      "Test", 669, 320, 87, 30, 14
+  AUTOCHECKBOX    "", 670, 8, 110, 150, 10, WS_TABSTOP
+  EDITTEXT        671, 160, 108, 110, 12, ES_AUTOHSCROLL | WS_TABSTOP
+  PUSHBUTTON      "Browse...", 672, 274, 107, 42, 14
+  PUSHBUTTON      "Test", 673, 320, 107, 30, 14
+  LTEXT           "Leave the sound file empty for the normal Windows sound. Use .WAV files.", -1, 8, 130, 342, 8
+  AUTOCHECKBOX    "Repeat the emergency sound until the alert is acknowledged", IDC_AL_REPEAT, 8, 146, 260, 10, WS_TABSTOP
+  LTEXT           "Geofence alerts for:", -1, 8, 164, 70, 8
+  COMBOBOX        IDC_AL_FENCEWHO, 80, 162, 110, 60, CBS_DROPDOWNLIST | WS_TABSTOP
+  LTEXT           "", IDC_AL_NOTE, 8, 180, 342, 8
+  DEFPUSHBUTTON   "OK", IDOK, 242, 194, 50, 14
+  PUSHBUTTON      "Cancel", IDCANCEL, 300, 194, 50, 14
+END
+
+IDD_ROUTELIST DIALOG 0, 0, 300, 200
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Directions"
+FONT 8, "MS Sans Serif"
+BEGIN
+  LTEXT           "", IDC_RL_SUM, 6, 6, 288, 18
+  LISTBOX         IDC_RL_LIST, 6, 26, 288, 150, LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_HSCROLL | WS_BORDER | WS_TABSTOP
+  DEFPUSHBUTTON   "Close", IDOK, 244, 180, 50, 14
+END
+
+IDD_ROUTESET DIALOG 0, 0, 280, 124
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Routing Settings"
+FONT 8, "MS Sans Serif"
+BEGIN
+  LTEXT           "Road directions:", -1, 6, 8, 60, 8
+  COMBOBOX        IDC_RS_MODE, 70, 6, 204, 60, CBS_DROPDOWNLIST | WS_TABSTOP
+  LTEXT           "Routing server (OSRM):", -1, 6, 26, 90, 8
+  EDITTEXT        IDC_RS_SERVER, 6, 36, 268, 12, ES_AUTOHSCROLL | WS_TABSTOP
+  LTEXT           "Map data server for road downloads (Overpass API):", -1, 6, 54, 200, 8
+  EDITTEXT        IDC_RS_MAPDATA, 6, 64, 268, 12, ES_AUTOHSCROLL | WS_TABSTOP
+  AUTOCHECKBOX    "Routes I draw are for driving (off = on foot)", IDC_RS_DRIVING, 6, 84, 200, 10, WS_TABSTOP
+  PUSHBUTTON      "Public servers", IDC_RS_DEFAULTS, 6, 104, 64, 14
+  DEFPUSHBUTTON   "OK", IDOK, 168, 104, 50, 14
+  PUSHBUTTON      "Cancel", IDCANCEL, 224, 104, 50, 14
+END
+
+IDD_ROADS DIALOG 0, 0, 280, 150
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Download Road Data (for offline directions)"
+FONT 8, "MS Sans Serif"
+BEGIN
+  AUTORADIOBUTTON "All roads in the map area on the screen", IDC_RD_AREA, 6, 8, 260, 10, WS_GROUP | WS_TABSTOP
+  AUTORADIOBUTTON "Main roads for a whole state or region:", IDC_RD_REGION, 6, 24, 150, 10
+  EDITTEXT        IDC_RD_REGIONNAME, 158, 22, 116, 12, ES_AUTOHSCROLL | WS_TABSTOP | WS_GROUP
+  LTEXT           "Main roads = interstates, US and state highways. A whole state can take several minutes and several MB; on an older laptop it is quicker to do it on a newer PC and copy the ROADS folder.", -1, 6, 40, 268, 26
+  LTEXT           "", IDC_RD_INFO, 6, 70, 268, 10
+  LTEXT           "", IDC_RD_STATUS, 6, 84, 268, 36
+  DEFPUSHBUTTON   "Download", IDC_RD_GO, 6, 130, 60, 14
+  PUSHBUTTON      "Close", IDCANCEL, 224, 130, 50, 14
+END
+
+IDD_ENROLL DIALOG 0, 0, 260, 136
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Get Certificate from Server"
+FONT 8, "MS Sans Serif"
+BEGIN
+  LTEXT           "Server:", -1, 8, 10, 50, 8
+  EDITTEXT        IDC_ENHOST, 62, 8, 130, 12, ES_AUTOHSCROLL
+  LTEXT           "Port:", -1, 198, 10, 20, 8
+  EDITTEXT        IDC_ENPORT, 220, 8, 32, 12, ES_NUMBER
+  LTEXT           "Username:", -1, 8, 28, 50, 8
+  EDITTEXT        IDC_ENUSER, 62, 26, 190, 12, ES_AUTOHSCROLL
+  LTEXT           "Password:", -1, 8, 46, 50, 8
+  EDITTEXT        IDC_ENPASS, 62, 44, 190, 12, ES_AUTOHSCROLL | ES_PASSWORD
+  LTEXT           "", IDC_ENSTATUS, 8, 64, 244, 40
+  DEFPUSHBUTTON   "Get certificate", IDC_ENGO, 8, 114, 70, 14
+  PUSHBUTTON      "Close", IDCANCEL, 198, 114, 54, 14
+END
+
+IDD_CHANNELS DIALOG 0, 0, 300, 190
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Server Channels"
+FONT 8, "MS Sans Serif"
+BEGIN
+  CONTROL         "", IDC_CHLIST, "SysListView32", LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | LVS_NOSORTHEADER | WS_BORDER | WS_TABSTOP, 6, 6, 288, 130
+  LTEXT           "", IDC_CHSTATUS, 6, 142, 288, 18
+  PUSHBUTTON      "Refresh", IDC_CHREFRESH, 6, 168, 54, 14
+  DEFPUSHBUTTON   "Apply", IDC_CHAPPLY, 66, 168, 54, 14
+  PUSHBUTTON      "Close", IDCANCEL, 240, 168, 54, 14
+END
+
+IDD_ABOUT DIALOG 0, 0, 290, 152
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "About TAK XP"
+FONT 8, "MS Sans Serif"
+BEGIN
+  CONTROL         "", IDC_ABOUTLOGO, "Static", SS_BITMAP, 6, 6, 107, 117
+  LTEXT           "", IDC_ABOUTTXT, 120, 8, 164, 120, SS_NOPREFIX
+  DEFPUSHBUTTON   "OK", IDOK, 232, 132, 52, 14
+END
+
+IDD_ICONPICK DIALOG 0, 0, 300, 210
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Pick an Icon"
+FONT 8, "MS Sans Serif"
+BEGIN
+  LTEXT           "Iconset:", -1, 6, 8, 30, 8
+  COMBOBOX        IDC_ICONSETS, 40, 6, 160, 120, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+  CONTROL         "", IDC_ICONLIST, "SysListView32", LVS_ICON | LVS_SINGLESEL | LVS_AUTOARRANGE | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 6, 24, 288, 160
+  PUSHBUTTON      "Standard symbol", IDC_ICONNONE, 6, 190, 70, 14
+  DEFPUSHBUTTON   "OK", IDOK, 184, 190, 52, 14
+  PUSHBUTTON      "Cancel", IDCANCEL, 242, 190, 52, 14
+END
+
+IDD_MAPIMG DIALOG 0, 0, 246, 128
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Map Image"
+FONT 8, "MS Sans Serif"
+BEGIN
+  LTEXT           "North-up bitmap (.BMP):", -1, 6, 6, 120, 8
+  EDITTEXT        IDC_MAPPATH, 6, 18, 176, 12, ES_AUTOHSCROLL | WS_TABSTOP
+  PUSHBUTTON      "Browse...", IDC_BROWSE, 188, 17, 52, 14
+  LTEXT           "North edge lat:", -1, 6, 40, 56, 8
+  EDITTEXT        IDC_MAPN, 64, 38, 56, 12, ES_AUTOHSCROLL | WS_TABSTOP
+  LTEXT           "South edge lat:", -1, 126, 40, 56, 8
+  EDITTEXT        IDC_MAPS, 184, 38, 56, 12, ES_AUTOHSCROLL | WS_TABSTOP
+  LTEXT           "West edge lon:", -1, 6, 58, 56, 8
+  EDITTEXT        IDC_MAPW, 64, 56, 56, 12, ES_AUTOHSCROLL | WS_TABSTOP
+  LTEXT           "East edge lon:", -1, 126, 58, 56, 8
+  EDITTEXT        IDC_MAPE, 184, 56, 56, 12, ES_AUTOHSCROLL | WS_TABSTOP
+  LTEXT           "The image is drawn on top of the tiles between these edges.", -1, 6, 78, 234, 8
+  PUSHBUTTON      "No image", IDC_MAPCLEAR, 6, 106, 52, 14
+  DEFPUSHBUTTON   "OK", IDOK, 132, 106, 52, 14
+  PUSHBUTTON      "Cancel", IDCANCEL, 188, 106, 52, 14
+END
+
+IDD_GOTO DIALOG 0, 0, 220, 78
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Go To Coordinate"
+FONT 8, "MS Sans Serif"
+BEGIN
+  LTEXT           "MGRS grid or lat, lon:", -1, 6, 6, 200, 8
+  EDITTEXT        IDC_GOTOTEXT, 6, 17, 208, 12, ES_AUTOHSCROLL | WS_TABSTOP
+  AUTOCHECKBOX    "Drop a waypoint there", IDC_GOTOMARK, 6, 36, 100, 10, WS_TABSTOP
+  AUTOCHECKBOX    "Navigate to it", IDC_GOTONAV, 112, 36, 100, 10, WS_TABSTOP
+  DEFPUSHBUTTON   "Go", IDOK, 108, 58, 50, 14
+  PUSHBUTTON      "Cancel", IDCANCEL, 164, 58, 50, 14
+END
+
+IDD_SHAPE DIALOG 0, 0, 200, 94
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Drawing"
+FONT 8, "MS Sans Serif"
+BEGIN
+  LTEXT           "Name:", -1, 6, 8, 30, 8
+  EDITTEXT        IDC_SHNAME, 42, 6, 150, 12, ES_AUTOHSCROLL | WS_TABSTOP
+  LTEXT           "Color:", -1, 6, 26, 30, 8
+  COMBOBOX        IDC_SHCOLOR, 42, 24, 80, 120, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+  AUTOCHECKBOX    "Shade inside", IDC_SHFILL, 130, 26, 64, 10, WS_TABSTOP
+  AUTOCHECKBOX    "Geofence: alert when anyone enters or leaves", IDC_SHFENCE, 6, 44, 188, 10, WS_TABSTOP
+  DEFPUSHBUTTON   "Send", IDOK, 86, 74, 50, 14
+  PUSHBUTTON      "Cancel", IDCANCEL, 142, 74, 50, 14
+END
+
+IDD_SENDPKG DIALOG 0, 0, 260, 208
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Send Data Package"
+FONT 8, "MS Sans Serif"
+BEGIN
+  LTEXT           "Name:", -1, 6, 8, 30, 8
+  EDITTEXT        IDC_SPNAME, 40, 6, 214, 12, ES_AUTOHSCROLL | WS_TABSTOP
+  AUTOCHECKBOX    "My markers", IDC_SPMARKERS, 6, 24, 110, 10, WS_TABSTOP
+  AUTOCHECKBOX    "My drawings", IDC_SPSHAPES, 124, 24, 110, 10, WS_TABSTOP
+  LTEXT           "Add a file (optional):", -1, 6, 40, 120, 8
+  EDITTEXT        IDC_SPFILE, 6, 51, 190, 12, ES_AUTOHSCROLL | WS_TABSTOP
+  PUSHBUTTON      "Browse...", IDC_SPBROWSE, 202, 50, 52, 14
+  LTEXT           "Send to (Ctrl+click to pick several):", -1, 6, 70, 200, 8
+  LISTBOX         IDC_SPRECIP, 6, 81, 248, 80, LBS_EXTENDEDSEL | WS_VSCROLL | WS_BORDER | WS_TABSTOP
+  AUTOCHECKBOX    "Put it on the server too (others can download it later)", IDC_SPSERVER, 6, 166, 248, 10, WS_TABSTOP
+  DEFPUSHBUTTON   "Send", IDOK, 148, 188, 50, 14
+  PUSHBUTTON      "Cancel", IDCANCEL, 204, 188, 50, 14
+END
+
+IDD_MESHT DIALOG 0, 0, 266, 150
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Meshtastic Radio (USB)"
+FONT 8, "MS Sans Serif"
+BEGIN
+  AUTOCHECKBOX    "Use a Meshtastic radio plugged into this PC", IDC_MT_ON, 6, 6, 200, 10, WS_TABSTOP
+  LTEXT           "Port:", -1, 6, 24, 20, 8
+  COMBOBOX        IDC_MT_COM, 30, 22, 60, 120, CBS_DROPDOWN | WS_VSCROLL | WS_TABSTOP
+  LTEXT           "Channel:", -1, 100, 24, 32, 8
+  COMBOBOX        IDC_MT_CHAN, 134, 22, 60, 120, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+  LTEXT           "Send my position every", -1, 6, 44, 80, 8
+  EDITTEXT        IDC_MT_INT, 88, 42, 30, 12, ES_NUMBER | WS_TABSTOP
+  LTEXT           "seconds (0 = never, 60 at least)", -1, 122, 44, 120, 8
+  AUTOCHECKBOX    "Show other Meshtastic nodes on the map", IDC_MT_NODES, 6, 62, 200, 10, WS_TABSTOP
+  AUTOCHECKBOX    "Also send chat to all as plain Meshtastic text", IDC_MT_TEXT, 6, 76, 200, 10, WS_TABSTOP
+  LTEXT           "Positions and chat use the same format as the ATAK Meshtastic plugin, so ATAK users on the mesh see you and you see them. The radio connects at 115200 baud.", -1, 6, 92, 254, 26
+  DEFPUSHBUTTON   "OK", IDOK, 150, 130, 50, 14
+  PUSHBUTTON      "Cancel", IDCANCEL, 206, 130, 50, 14
+END
+
+IDD_PHOTOS DIALOG 0, 0, 380, 240
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Photos"
+FONT 8, "MS Sans Serif"
+BEGIN
+  LISTBOX         IDC_PH_LIST, 6, 6, 110, 210, LBS_NOTIFY | LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_BORDER | WS_TABSTOP
+  CONTROL         "", IDC_PH_VIEW, "Static", SS_OWNERDRAW | WS_BORDER, 122, 6, 252, 196
+  LTEXT           "", IDC_PH_INFO, 122, 206, 252, 10
+  PUSHBUTTON      "Open", IDC_PH_OPEN, 6, 222, 50, 14
+  PUSHBUTTON      "Show on map", IDC_PH_SHOW, 62, 222, 60, 14
+  PUSHBUTTON      "Folder", IDC_PH_FOLDER, 128, 222, 50, 14
+  PUSHBUTTON      "Close", IDCANCEL, 324, 222, 50, 14
+END
+
+IDD_VIDEOS DIALOG 0, 0, 300, 176
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Video Feeds"
+FONT 8, "MS Sans Serif"
+BEGIN
+  LISTBOX         IDC_VD_LIST, 6, 6, 288, 90, LBS_NOTIFY | LBS_USETABSTOPS | LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_HSCROLL | WS_BORDER | WS_TABSTOP
+  LTEXT           "Address:", -1, 6, 104, 30, 8
+  EDITTEXT        IDC_VD_URL, 40, 102, 254, 12, ES_AUTOHSCROLL | WS_TABSTOP
+  LTEXT           "", IDC_VD_NOTE, 6, 120, 288, 18
+  LTEXT           "", IDC_VD_VLC, 6, 140, 288, 8
+  DEFPUSHBUTTON   "Watch", IDC_VD_WATCH, 6, 156, 60, 14
+  PUSHBUTTON      "Close", IDCANCEL, 244, 156, 50, 14
+END
+
+IDD_MISSIONS DIALOG 0, 0, 340, 200
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Data Sync Missions"
+FONT 8, "MS Sans Serif"
+BEGIN
+  CONTROL         "", IDC_MS_LIST, "SysListView32", LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 6, 6, 328, 140
+  LTEXT           "", IDC_MS_STATUS, 6, 152, 328, 18
+  PUSHBUTTON      "Refresh", IDC_MS_REFRESH, 6, 178, 50, 14
+  DEFPUSHBUTTON   "Follow", IDC_MS_JOIN, 62, 178, 50, 14
+  PUSHBUTTON      "Stop following", IDC_MS_LEAVE, 118, 178, 60, 14
+  PUSHBUTTON      "Sync now", IDC_MS_SYNC, 184, 178, 50, 14
+  PUSHBUTTON      "Close", IDCANCEL, 284, 178, 50, 14
+END
+
+IDD_QUICK DIALOG 0, 0, 200, 150
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Quick Replies"
+FONT 8, "MS Sans Serif"
+BEGIN
+  LTEXT           "One reply per line (up to 6). In tablet mode each one is a button that sends at once.", -1, 6, 6, 188, 18
+  EDITTEXT        IDC_QR_TEXT, 6, 28, 188, 96, ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | WS_VSCROLL | WS_TABSTOP
+  DEFPUSHBUTTON   "OK", IDOK, 88, 130, 50, 14
+  PUSHBUTTON      "Cancel", IDCANCEL, 144, 130, 50, 14
+END
+
+IDD_RADIO DIALOG 0, 0, 266, 196
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Packet Radio (KISS TNC)"
+FONT 8, "MS Sans Serif"
+BEGIN
+  AUTOCHECKBOX    "Use a TNC on a serial port", IDC_RDON, 6, 6, 160, 10, WS_TABSTOP
+  LTEXT           "Port:", -1, 6, 24, 20, 8
+  COMBOBOX        IDC_RDCOM, 30, 22, 50, 100, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+  LTEXT           "Baud:", -1, 90, 24, 22, 8
+  COMBOBOX        IDC_RDBAUD, 114, 22, 50, 100, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+  AUTOCHECKBOX    "Send KISS ON at start", IDC_RDKISS, 172, 24, 90, 10, WS_TABSTOP
+  GROUPBOX        "Operation", -1, 6, 40, 254, 60
+  AUTORADIOBUTTON "Amateur (Part 97): callsign required, plain text only", IDC_RDHAM, 12, 52, 240, 10, WS_GROUP | WS_TABSTOP
+  AUTORADIOBUTTON "Government / non-amateur frequencies", IDC_RDGOV, 12, 64, 240, 10
+  LTEXT           "Callsign / station ID (with -SSID):", -1, 12, 82, 120, 8
+  EDITTEXT        IDC_RDCALL, 136, 80, 60, 12, ES_AUTOHSCROLL | WS_TABSTOP | WS_GROUP
+  LTEXT           "Destination:", -1, 6, 108, 44, 8
+  EDITTEXT        IDC_RDDEST, 52, 106, 50, 12, ES_AUTOHSCROLL | WS_TABSTOP
+  LTEXT           "Path:", -1, 110, 108, 20, 8
+  EDITTEXT        IDC_RDPATH, 132, 106, 80, 12, ES_AUTOHSCROLL | WS_TABSTOP
+  LTEXT           "Send my position every", -1, 6, 126, 80, 8
+  EDITTEXT        IDC_RDINT, 88, 124, 30, 12, ES_NUMBER | WS_TABSTOP
+  LTEXT           "seconds (0 = never)", -1, 122, 126, 80, 8
+  LTEXT           "Format:", -1, 6, 144, 30, 8
+  COMBOBOX        IDC_RDFMT, 40, 142, 160, 60, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+  LTEXT           "Chat, alerts and markers go out at once. Nothing is ever encrypted.", -1, 6, 160, 254, 8
+  DEFPUSHBUTTON   "OK", IDOK, 150, 176, 50, 14
+  PUSHBUTTON      "Cancel", IDCANCEL, 206, 176, 50, 14
+END
+
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEOS 0x4
+FILETYPE 0x1
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904E4"
+    BEGIN
+      VALUE "FileDescription", "TAK XP - TAK client for Windows XP\0"
+      VALUE "FileVersion", "1.0.0\0"
+      VALUE "ProductName", "TAK XP\0"
+      VALUE "ProductVersion", "1.0.0\0"
+      VALUE "OriginalFilename", "TAKXP.EXE\0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1252
+  END
+END

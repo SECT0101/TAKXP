@@ -1,0 +1,5 @@
+*.EXE binary
+*.BMP binary
+*.ICO binary
+*.png binary
+*.TXT text eol=crlf
